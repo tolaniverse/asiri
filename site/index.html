@@ -58,7 +58,7 @@
     <h2>approve without leaving Rex</h2>
     <p class="sub">Requests appear in Rex's command palette with the secret reference, command, and reason. Allow once, grant a short window, or deny. Your owner profile makes the decision; the agent cannot approve itself.</p>
     <pre><code>curl -fsSL https://asiri.run/install.sh | sh</code></pre>
-    <p class="note">Installs the <code>v0.1.0</code> binary, checks its checksum, and runs <code>asiri rex install</code> when Rex and an owner profile are already there. Without those, it prints the next command.</p>
+    <p class="note">Installs <code data-release>v0.2.0</code>, the release pinned in the script. It checks every file against <code>checksums.txt</code>, and <code>checksums.txt</code> against a copy pinned in the script or the release signature. If Rex and an owner profile are already there, it shows what it would change in Rex's config and asks before running <code>asiri rex install</code>. <a href="/install.sh">read the script</a></p>
     <div class="actions"><a href="/docs/rex/">read the Rex setup guide →</a></div>
   </section>
 
@@ -93,7 +93,7 @@ asiri add dev/github
 
 <span class="c"># only gh may receive it</span>
 asiri policy dev/github --bins gh --max-grant 1h</code></pre>
-    <p class="note">One Go binary: the server in the container and the CLI on your machine. The vault is SQLite, encrypted with XChaCha20-Poly1305 and a key only you hold. Clients pair over mutual TLS, and every change lands in a hash-chained audit log.</p>
+    <p class="note">One Go binary: the server in the container and the CLI on your machine. The vault is SQLite, encrypted with XChaCha20-Poly1305. The master key is a key file (or a passphrase) on the machine that runs the server: anyone with root there can read that file, or the unlocked vault in memory, so run it on a machine where you are the only admin. Clients pair over mutual TLS, and every change lands in a hash-chained audit log.</p>
   </section>
 
   <section class="table">
@@ -105,7 +105,7 @@ asiri policy dev/github --bins gh --max-grant 1h</code></pre>
       <div class="row"><span>install</span><a href="/install.sh">curl -fsSL https://asiri.run/install.sh | sh</a><span>binary + Rex plugin</span></div>
       <div class="row"><span>source</span><a href="https://github.com/gingered-cat/asiri">github.com/gingered-cat/asiri</a><span>apache-2.0</span></div>
     </div>
-    <p class="note"><b>v0.1.1.</b> The encrypted vault, pairing, <code>asiri run</code>, approvals from Rex or the terminal, SSH keys that sign inside the server, importing from Apple Passwords and Google Password Manager, and the MCP server. <a href="https://github.com/gingered-cat/asiri/releases/latest">release notes</a></p>
+    <p class="note"><b><span data-release>v0.2.0</span>.</b> The encrypted vault, pairing, <code>asiri run</code>, approvals from Rex or the terminal, Touch ID approvals signed in the Secure Enclave, SSH keys that sign inside the server, importing from Apple Passwords and Google Password Manager, and the MCP server. <a href="https://github.com/gingered-cat/asiri/releases">release notes</a></p>
   </section>
 
   <footer>
@@ -113,6 +113,7 @@ asiri policy dev/github --bins gh --max-grant 1h</code></pre>
     <nav>
       <a href="/skill.md">skill.md</a>
       <a href="https://github.com/gingered-cat/asiri">github</a>
+      <a href="https://github.com/gingered-cat/asiri/blob/main/SECURITY.md">security</a>
       <a href="https://github.com/gingered-cat/asiri/blob/main/LICENSE">license</a>
     </nav>
   </footer>

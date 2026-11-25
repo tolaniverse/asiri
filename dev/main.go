@@ -28,6 +28,7 @@ func init() {
 		"docs":    {"build the static docs site (--check to detect stale output)", docsTask},
 		"site":    {"deploy a revision's site/ (default main) to Cloudflare Pages with wrangler", siteTask},
 		"stamp":   {"add ?v=VERSION to the site's CSS/JS URLs in DIR's HTML (deploy step)", stampTask},
+		"pin":     {"point install.sh, the homepage and compose.yaml at a release, after checking its signature", pinTask},
 		"fmt":     {"fail if any file needs gofmt (-w to rewrite)", fmtTask},
 		"vet":     {"go vet ./...", func([]string) error { return goCmd("vet", "./...") }},
 		"test":    {"go test -race ./...", testTask},

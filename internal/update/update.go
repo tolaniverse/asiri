@@ -1,5 +1,7 @@
 // Package update replaces the asiri binary with a released one, after
-// checking it against the release's published SHA-256 checksums.
+// checking it against the release's published SHA-256 checksums, and
+// checking those checksums against the release signature (or, for releases
+// from before signing, against a pinned copy). See sign.go.
 package update
 
 import (
@@ -30,6 +32,14 @@ type Source struct {
 	HTTP     *http.Client
 	GOOS     string
 	GOARCH   string
+	Key      string // minisign public key for release signatures; default ReleaseKey
+}
+
+func (s Source) key() string {
+	if s.Key != "" {
+		return s.Key
+	}
+	return ReleaseKey
 }
 
 const (
@@ -142,6 +152,19 @@ func (s Source) FetchAsset(ctx context.Context, version, name string) ([]byte, e
 		return nil, fmt.Errorf("release %s doesn't exist (or has no checksums.txt)", version)
 	}
 	if err != nil {
+		return nil, err
+	}
+	var sig []byte
+	if _, legacy := legacySums[version]; !legacy {
+		sig, err = s.get(ctx, base+"checksums.txt.minisig", 1<<12)
+		if errors.Is(err, errNotFound) {
+			sig, err = nil, nil
+		}
+		if err != nil {
+			return nil, err
+		}
+	}
+	if err := verifySums(version, sums, sig, s.key()); err != nil {
 		return nil, err
 	}
 	want, err := checksumFor(sums, name)
