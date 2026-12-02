@@ -14,7 +14,7 @@ asiri server keygen -o ~/.config/asiri/master.key            # back this file up
 cd deploy && docker compose up -d
 ```
 
-Compose uses the published `0.1` image by default. Set `ASIRI_VERSION=v0.1.1` to pin an exact release, or use `docker compose up -d --build` to build the local checkout. The server listens on `127.0.0.1:7420` only. On first start it creates the vault from the key file.
+Compose pulls one exact release by default, pinned by image digest in `deploy/compose.yaml`. Set `ASIRI_VERSION=vX.Y.Z` for another release, or use `docker compose up -d --build` to build the local checkout. The server listens on `127.0.0.1:7420` only. On first start it creates the vault from the key file.
 
 On Linux Docker, the container runs as uid 65532 and must be able to read the key file: `sudo chown 65532 ~/.config/asiri/master.key`. Docker Desktop and OrbStack on macOS handle this for you.
 
@@ -202,6 +202,12 @@ stale output. Preview with `python3 -m http.server 8788 --directory site` and op
 `http://localhost:8788/docs/`.
 
 asiri.run is the Cloudflare Pages project `asiri`. Every push to `main` that touches `site/` or `docs/` deploys it (`.github/workflows/site.yml`, which needs the repository secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`). To deploy by hand, `go run ./dev site` uploads `main`'s `site/` with wrangler; local edits are never included.
+
+Releases are signed, and the install script, homepage and Compose file are pinned to one release. See [docs/releasing.md](docs/releasing.md).
+
+## security
+
+Report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
 
 ## license
 

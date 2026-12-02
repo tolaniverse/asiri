@@ -19,7 +19,7 @@
   <header class="docs-header">
     <a class="mark" href="/" aria-label="asiri home"><span aria-hidden="true">[</span>asiri<span aria-hidden="true">]</span></a>
     <a class="docs-label" href="/docs/">field guide</a>
-    <nav aria-label="Site"><a href="/">home</a><a href="https://github.com/gingered-cat/asiri" class="gh-link">github<span class="gh-stars" data-gh-stars hidden></span></a></nav>
+    <nav aria-label="Site"><a href="/">home</a><a href="https://github.com/tolaniverse/asiri" class="gh-link">github<span class="gh-stars" data-gh-stars hidden></span></a></nav>
   </header>
 
   <div class="docs-layout">
@@ -86,7 +86,7 @@
 docker compose -f deploy/compose.yaml ps
 docker compose -f deploy/compose.yaml logs --tail 50 asiri
 </code></pre>
-<p>The <code>--build</code> flag builds the server from your checkout. Without it, Compose uses the published <code>0.1</code> image by default. Set <code>ASIRI_VERSION=v0.1.1</code> to pin an exact release. Keep the host CLI and server on compatible releases.</p>
+<p>The <code>--build</code> flag builds the server from your checkout. Without it, Compose pulls the release pinned in <code>deploy/compose.yaml</code>, by tag and image digest, so the image can't change under you. Set <code>ASIRI_VERSION=vX.Y.Z</code> to run another release by tag. Each release's notes, and its signed <code>asiri-VERSION-image.txt</code>, give that release's digest. Keep the host CLI and server on compatible releases.</p>
 <h3 id="key-file-mode">key-file mode</h3>
 <p>The default Compose file mounts <code>~/.config/asiri/master.key</code> as a Docker secret. <code>ASIRI_KEY_FILE</code> can point Compose at another key file on the host.</p>
 <p>The server unlocks from that file. Protect the file and its backups. On native Linux Docker, user 65532 must be able to read it. Do not make the key world-readable.</p>
@@ -128,7 +128,7 @@ asiri status
         <a href="/docs/cli/"><span>← previous</span>cli usage</a>
         <a href="/docs/setups/"><span>next →</span>setups</a>
       </nav>
-      <footer class="docs-footer"><span>made for humans + agents</span><a href="https://github.com/gingered-cat/asiri/blob/main/docs/self-hosting.md">page source ↗</a></footer>
+      <footer class="docs-footer"><span>made for humans + agents</span><a href="https://github.com/tolaniverse/asiri/blob/main/docs/self-hosting.md">page source ↗</a></footer>
     </main>
 
     <aside class="reading-guide tree" aria-label="Reading guide">

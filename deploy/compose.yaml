@@ -5,11 +5,13 @@
 #   docker compose exec asiri asiri server pair-code     # prints the pair command
 #
 # The server is only reachable from this machine (127.0.0.1).
-# Defaults to the published 0.1 release channel. Set ASIRI_VERSION=v0.1.1
-# to pin an exact release, or use --build to run the local checkout.
+# Defaults to one exact release, pinned by digest, so a pull always gets the
+# image that was published (`go run ./dev pin` moves it). Set
+# ASIRI_VERSION=vX.Y.Z for another release (a tag, so trust the registry), or
+# use --build to run the local checkout.
 services:
   asiri:
-    image: ghcr.io/gingered-cat/asiri:${ASIRI_VERSION:-0.1}
+    image: ghcr.io/gingered-cat/asiri:${ASIRI_VERSION:-v0.2.0@sha256:8e38c3e5c6dcdbbe0fd343ccefc3233aaa67e9885aa6c1c8980cea162734ebd9}
     build: ..
     restart: unless-stopped
     ports:
