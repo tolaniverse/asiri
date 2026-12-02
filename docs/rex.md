@@ -11,7 +11,7 @@ curl -fsSL https://asiri.run/install.sh | sh
 asiri rex status
 ```
 
-The script installs the release binary and then runs `asiri rex install` when Rex and an owner profile are already present. If either is missing, run the plugin step yourself after pairing:
+The script installs the release binary. If Rex and an owner profile are already present, it lists the two files it would change (the plugin file and a marked block in Rex's `init.lua`) and asks before running `asiri rex install`. With no terminal to ask on, it changes nothing in Rex. Set `ASIRI_REX=yes` or `ASIRI_REX=no` to answer ahead of time. If Rex or the profile is missing, or you said no, run the plugin step yourself after pairing:
 
 ```sh
 asiri rex install

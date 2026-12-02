@@ -266,7 +266,7 @@ document.addEventListener('keydown', event => {
     const hit = JSON.parse(sessionStorage.getItem('asiri:stars') || 'null');
     if (hit && Date.now() - hit.at < 600000) n = hit.n;
     else {
-      const r = await fetch('https://api.github.com/repos/gingered-cat/asiri', { headers: { Accept: 'application/vnd.github+json' } });
+      const r = await fetch('https://api.github.com/repos/tolaniverse/asiri', { headers: { Accept: 'application/vnd.github+json' } });
       n = r.ok ? (await r.json()).stargazers_count : null;
       if (Number.isInteger(n)) sessionStorage.setItem('asiri:stars', JSON.stringify({ n, at: Date.now() }));
     }

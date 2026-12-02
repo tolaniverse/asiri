@@ -9,7 +9,31 @@ permissions:
   packages: write
 
 jobs:
+  # Nothing is built or pushed unless the release can be signed: the public
+  # key is committed and the secret key is set. See docs/releasing.md.
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release key is committed and matches install.sh
+        run: |
+          key=$(grep '^RW' internal/update/release.pub || true)
+          if [ -z "$key" ]; then
+            echo "::error::internal/update/release.pub is empty; see docs/releasing.md"; exit 1
+          fi
+          if ! grep -qxF "release_key=\"$key\"" site/install.sh; then
+            echo "::error::site/install.sh release_key doesn't match internal/update/release.pub"; exit 1
+          fi
+      - name: Signing secret is set
+        env:
+          HAS_KEY: ${{ secrets.MINISIGN_SECRET_KEY != '' }}
+        run: |
+          if [ "$HAS_KEY" != true ]; then
+            echo "::error::the MINISIGN_SECRET_KEY secret is not set; see docs/releasing.md"; exit 1
+          fi
+
   binaries:
+    needs: preflight
     strategy:
       matrix:
         include:
@@ -45,6 +69,7 @@ jobs:
 
   # The Touch ID helper is Swift and needs Apple's SDK, so it builds on macOS.
   touchid:
+    needs: preflight
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -62,6 +87,7 @@ jobs:
           path: dist/*
 
   image:
+    needs: preflight
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -94,16 +120,33 @@ jobs:
             exit 1
           fi
       - uses: docker/build-push-action@v6
+        id: build
         with:
           push: true
           platforms: linux/amd64,linux/arm64
           build-args: VERSION=${{ github.ref_name }}
           tags: ${{ steps.tags.outputs.tags }}
+      # Tags like 0.2 and latest move; the digest doesn't. It goes into
+      # checksums.txt, so it is signed with everything else.
+      - name: Record the image digest
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          mkdir -p dist
+          echo "ghcr.io/gingered-cat/asiri:${GITHUB_REF_NAME}@${DIGEST}" > "dist/asiri-${GITHUB_REF_NAME}-image.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binary-image
+          path: dist/*
 
   publish:
     needs: [binaries, touchid, image]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: internal/update/release.pub
+          sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         with:
           pattern: binary-*
@@ -113,13 +156,30 @@ jobs:
         run: |
           cd dist
           sha256sum asiri-* > checksums.txt
+      # install.sh and asiri update refuse a release without a valid
+      # signature from internal/update/release.pub.
+      - name: Sign checksums.txt
+        env:
+          MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
+          MINISIGN_PASSWORD: ${{ secrets.MINISIGN_PASSWORD }}
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q minisign
+          key="$RUNNER_TEMP/asiri.key"
+          trap 'rm -f "$key"' EXIT
+          (umask 077; printf '%s\n' "$MINISIGN_SECRET_KEY" > "$key")
+          printf '%s\n' "$MINISIGN_PASSWORD" |
+            minisign -S -s "$key" -m dist/checksums.txt -t "asiri ${GITHUB_REF_NAME} checksums.txt"
+          minisign -V -p internal/update/release.pub -m dist/checksums.txt
       - name: Publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # This job has no checkout, so name the repository explicitly.
+          image=$(cat dist/asiri-${GITHUB_REF_NAME}-image.txt)
+          notes="Server image: \`${image}\`. Install with \`curl -fsSL https://asiri.run/install.sh | ASIRI_VERSION=${GITHUB_REF_NAME} sh\`. checksums.txt is signed with the key in internal/update/release.pub (see SECURITY.md)."
+          # Name the repository explicitly: the checkout above is sparse.
           gh release create "${GITHUB_REF_NAME}" \
             --repo "${GITHUB_REPOSITORY}" \
             --title "${GITHUB_REF_NAME}" \
+            --notes "$notes" \
             --generate-notes \
             dist/*

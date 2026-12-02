@@ -4,7 +4,7 @@ Run a local vault, store a token, and approve its use. Run these steps yourself 
 
 ## before you begin
 
-You need Docker with Compose. A release binary is at https://github.com/gingered-cat/asiri/releases/latest. Building from source also needs Git and the Go toolchain in `go.mod`.
+You need Docker with Compose. A release binary is at https://github.com/tolaniverse/asiri/releases/latest. Building from source also needs Git and the Go toolchain in `go.mod`.
 
 The example uses GitHub CLI (`gh`). Install and sign in to it first if you want to try that example.
 
@@ -13,7 +13,7 @@ The example uses GitHub CLI (`gh`). Install and sign in to it first if you want 
 Clone the repository and build the binary for your machine:
 
 ```sh
-git clone https://github.com/gingered-cat/asiri.git
+git clone https://github.com/tolaniverse/asiri.git
 cd asiri
 go run ./dev bin
 export PATH="$PWD/bin:$PATH"

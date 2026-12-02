@@ -4,7 +4,7 @@ Asiri lets an AI agent **use** a secret without **seeing** it. The agent asks by
 
 This document covers v0.1 and v0.2: one person, one machine, one or a few agents. Product scope and milestones are in the design note; this file covers how the system is built and why.
 
-Status: v0.2 adds signed approvals (Touch ID, see §11). M1–M6 are on `main`: vault, server, pairing, `add`/`ls`, grants, `asiri run`, scrubbing, Rex approvals, host-bound SSH keys, Apple/Google CSV import, MCP server and agent skill. Release assets come from the `v0.1.0` tag. Decided 2026-11-20: Apache-2.0, port 7420, a bare Return on an approval means "allow once".
+Status: v0.2 adds signed approvals (Touch ID, see §11). M1–M6 are on `main`: vault, server, pairing, `add`/`ls`, grants, `asiri run`, scrubbing, Rex approvals, host-bound SSH keys, Apple/Google CSV import, MCP server and agent skill. Releases are tagged `vX.Y.Z`; the latest is v0.2.0. From the next one on, each release's `checksums.txt` is signed with minisign (see SECURITY.md and docs/releasing.md). Decided 2026-11-20: Apache-2.0, port 7420, a bare Return on an approval means "allow once".
 
 ---
 
