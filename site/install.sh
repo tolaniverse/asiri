@@ -28,7 +28,7 @@ known_sums() {
   esac
 }
 
-repo="gingered-cat/asiri"
+repo="tolaniverse/asiri"
 version="${ASIRI_VERSION:-$pinned_version}"
 dest="${HOME}/.local/bin"
 bin="${dest}/asiri"
