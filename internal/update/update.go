@@ -27,8 +27,8 @@ import (
 
 // Source says where releases come from. The zero value is GitHub.
 type Source struct {
-	API      string // e.g. https://api.github.com/repos/gingered-cat/asiri
-	Download string // e.g. https://github.com/gingered-cat/asiri/releases/download
+	API      string // e.g. https://api.github.com/repos/tolaniverse/asiri
+	Download string // e.g. https://github.com/tolaniverse/asiri/releases/download
 	HTTP     *http.Client
 	GOOS     string
 	GOARCH   string
@@ -43,8 +43,8 @@ func (s Source) key() string {
 }
 
 const (
-	defaultAPI      = "https://api.github.com/repos/gingered-cat/asiri"
-	defaultDownload = "https://github.com/gingered-cat/asiri/releases/download"
+	defaultAPI      = "https://api.github.com/repos/tolaniverse/asiri"
+	defaultDownload = "https://github.com/tolaniverse/asiri/releases/download"
 	maxBinary       = 256 << 20
 )
 

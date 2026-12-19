@@ -81,44 +81,44 @@
 <p>The container runs as user 65532, drops Linux capabilities, and has a read-only root filesystem. The <code>/data</code> volume remains writable. Keep it private and back it up.</p>
 <p>Do not expose this port publicly just to let an agent connect. An agent on the same machine can use the local CLI with its own profile.</p>
 <h2 id="build-and-run">build and run</h2>
-<p>Follow <a href="/docs/getting-started/">getting started</a> to create a key and pair an owner. From the repository root:</p>
-<pre><code class="language-sh">docker compose -f deploy/compose.yaml up -d --build
-docker compose -f deploy/compose.yaml ps
-docker compose -f deploy/compose.yaml logs --tail 50 asiri
+<p>Follow <a href="/docs/getting-started/">getting started</a> to download <code>compose.yaml</code>, create a key and pair an owner. Run the commands on this page from the folder that holds <code>compose.yaml</code> (<code>~/.config/asiri</code> if you followed that guide):</p>
+<pre><code class="language-sh">docker compose up -d
+docker compose ps
+docker compose logs --tail 50 asiri
 </code></pre>
-<p>The <code>--build</code> flag builds the server from your checkout. Without it, Compose pulls the release pinned in <code>deploy/compose.yaml</code>, by tag and image digest, so the image can't change under you. Set <code>ASIRI_VERSION=vX.Y.Z</code> to run another release by tag. Each release's notes, and its signed <code>asiri-VERSION-image.txt</code>, give that release's digest. Keep the host CLI and server on compatible releases.</p>
+<p>Compose pulls the release pinned in <code>compose.yaml</code>, by tag and image digest, so the image can't change under you. Set <code>ASIRI_VERSION=vX.Y.Z</code> to run another release by tag. Each release's notes, and its signed <code>asiri-VERSION-image.txt</code>, give that release's digest. Keep the host CLI and server on compatible releases.</p>
+<p>Contributors building from a checkout add <code>-f deploy/compose.build.yaml</code> and <code>--build</code>; see <a href="/docs/getting-started/#build-from-source">build from source</a>.</p>
 <h3 id="key-file-mode">key-file mode</h3>
-<p>The default Compose file mounts <code>~/.config/asiri/master.key</code> as a Docker secret. <code>ASIRI_KEY_FILE</code> can point Compose at another key file on the host.</p>
+<p>The Compose file mounts <code>~/.config/asiri/master.key</code> as a Docker secret. <code>ASIRI_KEY_FILE</code> can point Compose at another key file on the host.</p>
 <p>The server unlocks from that file. Protect the file and its backups. On native Linux Docker, user 65532 must be able to read it. Do not make the key world-readable.</p>
 <h3 id="passphrase-mode">passphrase mode</h3>
 <p>Choose this before creating a new vault. It is not a migration procedure for an existing key-file vault.</p>
-<p>Remove both the service's <code>secrets</code> entry and the top-level <code>secrets</code> section from your local Compose file. Build the image, then initialize the empty vault interactively:</p>
-<pre><code class="language-sh">docker compose -f deploy/compose.yaml build
-docker compose -f deploy/compose.yaml run --rm -it asiri \
-  server init --passphrase
-docker compose -f deploy/compose.yaml up -d
+<p>Remove both the service's <code>secrets</code> entry and the top-level <code>secrets</code> section from your <code>compose.yaml</code>. Then initialize the empty vault interactively:</p>
+<pre><code class="language-sh">docker compose run --rm -it asiri server init --passphrase
+docker compose up -d
 </code></pre>
 <p>Pair your owner profile using <code>server pair-code</code>. Run <code>asiri unlock</code> and type the passphrase after each server start. Do not pass the passphrase in command arguments or an agent conversation.</p>
 <h2 id="persistence-and-backups">persistence and backups</h2>
 <p>Back up the entire <code>/data</code> directory, not only the database file. It also contains the server's identity. Back up the master key separately, or keep the passphrase in a secure recovery location.</p>
 <p>For a consistent filesystem backup, stop the service first:</p>
-<pre><code class="language-sh">docker compose -f deploy/compose.yaml stop asiri
-docker compose -f deploy/compose.yaml cp asiri:/data ./asiri-backup
-docker compose -f deploy/compose.yaml start asiri
+<pre><code class="language-sh">docker compose stop asiri
+docker compose cp asiri:/data ./asiri-backup
+docker compose start asiri
 </code></pre>
 <p>Choose a new backup destination each time. Protect that directory and test recovery on an isolated machine before depending on it. Do not use <code>docker compose down -v</code>: it deletes the vault volume.</p>
 <h2 id="replacing-a-mac-with-touch-id-approvals">replacing a Mac with Touch ID approvals</h2>
 <p>If you enrolled <a href="/docs/cli/#touch-id-approvals">Touch ID approvals</a> and lose or replace that Mac, only someone who can run commands where the server runs can remove the key:</p>
-<pre><code class="language-sh">docker compose -f deploy/compose.yaml exec asiri asiri server reset-approval-keys
+<pre><code class="language-sh">docker compose exec asiri asiri server reset-approval-keys
 </code></pre>
 <p>Until you run <code>asiri touchid enroll</code> again, an owner profile can approve without Touch ID.</p>
 <h2 id="updating">updating</h2>
-<p>Make a backup before updating. Review the source changes and any migration instructions. Rebuild the host CLI and the server from the same revision:</p>
-<pre><code class="language-sh">go run ./dev bin
-docker compose -f deploy/compose.yaml up -d --build
+<p>Make a backup before updating. Read the release notes for any migration instructions. Update the host CLI, then fetch the <code>compose.yaml</code> that pins the same release and restart the server:</p>
+<pre><code class="language-sh">asiri update
+curl -fsSLO https://raw.githubusercontent.com/tolaniverse/asiri/main/deploy/compose.yaml
+docker compose up -d
 asiri status
 </code></pre>
-<p>In passphrase mode, run <code>asiri unlock</code> after the restart. If the binary path changed, reinstall the <a href="/docs/rex/">Rex integration</a>.</p>
+<p>The download replaces <code>compose.yaml</code>: if you edited it, for example for passphrase mode, make the same edit again. In passphrase mode, run <code>asiri unlock</code> after the restart. Contributors rebuild both from the same revision instead: <code>go run ./dev bin</code>, then <code>up -d --build</code> with <code>compose.build.yaml</code>. If the binary path changed, reinstall the <a href="/docs/rex/">Rex integration</a>.</p>
 <h2 id="connection-problems">connection problems</h2>
 <p>If <code>asiri status</code> cannot connect, inspect the container status and logs. Make sure that port 7420 is free and the key file is readable by the container user.</p>
 <p>If pairing fails, generate a fresh code. Do not bypass certificate checks. Replacing the server identity requires deliberate pairing with the new server.</p>
@@ -194,7 +194,7 @@ asiri status
         <a href="/docs/getting-started/#before-you-begin">getting started / before you begin</a>
         
       
-        <a href="/docs/getting-started/#build-the-cli">getting started / build the CLI</a>
+        <a href="/docs/getting-started/#install-the-cli">getting started / install the CLI</a>
         
       
         <a href="/docs/getting-started/#start-the-vault">getting started / start the vault</a>
@@ -208,6 +208,9 @@ asiri status
       
         <a href="/docs/getting-started/#approve-your-first-command">getting started / approve your first command</a>
         <a href="/docs/getting-started/#if-the-command-waits">getting started / if the command waits</a><a href="/docs/getting-started/#what-to-do-next">getting started / what to do next</a>
+      
+        <a href="/docs/getting-started/#build-from-source">getting started / build from source</a>
+        
       
     
       <a href="/docs/rex/">rex support</a>

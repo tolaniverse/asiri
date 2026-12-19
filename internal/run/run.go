@@ -17,9 +17,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/gingered-cat/asiri/internal/api"
-	"github.com/gingered-cat/asiri/internal/approve"
-	"github.com/gingered-cat/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/api"
+	"github.com/tolaniverse/asiri/internal/approve"
+	"github.com/tolaniverse/asiri/internal/domain"
 )
 
 // Exit codes for asiri's own failures, as in `docker run`. Any other code is

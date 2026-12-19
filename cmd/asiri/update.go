@@ -12,11 +12,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gingered-cat/asiri/internal/client"
-	"github.com/gingered-cat/asiri/internal/rexplug"
-	"github.com/gingered-cat/asiri/internal/server"
-	"github.com/gingered-cat/asiri/internal/touchid"
-	"github.com/gingered-cat/asiri/internal/update"
+	"github.com/tolaniverse/asiri/internal/client"
+	"github.com/tolaniverse/asiri/internal/rexplug"
+	"github.com/tolaniverse/asiri/internal/server"
+	"github.com/tolaniverse/asiri/internal/touchid"
+	"github.com/tolaniverse/asiri/internal/update"
 )
 
 // asiri update: replace this binary with the latest (or a given) release,

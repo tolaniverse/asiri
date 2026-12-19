@@ -3,7 +3,7 @@ package service
 import (
 	"sync"
 
-	"github.com/gingered-cat/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/domain"
 )
 
 // broker wakes long-poll waiters when a request changes. Publish is called

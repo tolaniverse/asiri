@@ -7,10 +7,10 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/gingered-cat/asiri/internal/api"
-	"github.com/gingered-cat/asiri/internal/approvalkey"
-	"github.com/gingered-cat/asiri/internal/audit"
-	"github.com/gingered-cat/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/api"
+	"github.com/tolaniverse/asiri/internal/approvalkey"
+	"github.com/tolaniverse/asiri/internal/audit"
+	"github.com/tolaniverse/asiri/internal/domain"
 )
 
 // Approval keys: once one is enrolled, an "allow" decision needs a signature

@@ -36,8 +36,8 @@ func init() {
 		"ci":      {"fmt, vet, test, build", ciTask},
 		"bin":     {"build ./bin/asiri for this machine (and ./bin/asiri-touchid on macOS)", binTask},
 		"touchid": {"macOS: build the Touch ID helper (-o PATH, -arch arm64|amd64) and check its prompts match Go's", touchidTask},
-		"image": {"docker build -t ghcr.io/gingered-cat/asiri:dev .", func([]string) error {
-			return run(nil, "docker", "build", "-t", "ghcr.io/gingered-cat/asiri:dev", ".")
+		"image": {"docker build -t ghcr.io/tolaniverse/asiri:dev .", func([]string) error {
+			return run(nil, "docker", "build", "-t", "ghcr.io/tolaniverse/asiri:dev", ".")
 		}},
 	}
 }

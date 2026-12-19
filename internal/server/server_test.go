@@ -19,12 +19,12 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"github.com/gingered-cat/asiri/internal/api"
-	"github.com/gingered-cat/asiri/internal/client"
-	"github.com/gingered-cat/asiri/internal/domain"
-	"github.com/gingered-cat/asiri/internal/importer"
-	"github.com/gingered-cat/asiri/internal/service"
-	"github.com/gingered-cat/asiri/internal/vault"
+	"github.com/tolaniverse/asiri/internal/api"
+	"github.com/tolaniverse/asiri/internal/client"
+	"github.com/tolaniverse/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/importer"
+	"github.com/tolaniverse/asiri/internal/service"
+	"github.com/tolaniverse/asiri/internal/vault"
 )
 
 var ctx = context.Background()

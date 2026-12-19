@@ -17,8 +17,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/gingered-cat/asiri/internal/approvalkey"
-	"github.com/gingered-cat/asiri/internal/client"
+	"github.com/tolaniverse/asiri/internal/approvalkey"
+	"github.com/tolaniverse/asiri/internal/client"
 )
 
 // HelperName is the helper's file name, installed next to asiri.

@@ -124,7 +124,7 @@ asiri touchid status    # the helper, this Mac's key, and the keys the server ac
 <p>The key's private half never leaves the Secure Enclave. The server checks every approval against the enrolled public key, and a signature only works for the request and the duration it was made for.</p>
 <p>The prompt names the program that asks. Confirm only prompts from <code>asiri-touchid</code>.</p>
 <p>If you lose or replace the Mac, reset where the server runs, then enroll again on the new Mac:</p>
-<pre><code class="language-sh">docker compose -f deploy/compose.yaml exec asiri asiri server reset-approval-keys
+<pre><code class="language-sh">docker compose exec asiri asiri server reset-approval-keys
 </code></pre>
 <p>A second key can only be added if an enrolled key signs for it, or after a reset.</p>
 <p>Touch ID protects approvals that go through asiri. It does not protect against a program that can change the server itself: its data directory, or its container if your user can run Docker.</p>
@@ -156,7 +156,7 @@ asiri log verify
 asiri update --check                           # is a newer release out?
 asiri update                                   # replace this binary with it
 </code></pre>
-<p><code>asiri update</code> downloads the release for your OS and chip, checks it against the release's <code>checksums.txt</code>, checks that <code>checksums.txt</code> is signed with the asiri release key (releases up to v0.2.0 predate signing and are pinned in the binary instead), and swaps it in place of the running binary. On macOS it also installs <code>asiri-touchid</code>, the Touch ID helper, next to it. If the Rex plugin uses this binary, it reinstalls the plugin from the new version. The server is a separate process: update its container with <code>docker compose -f deploy/compose.yaml pull</code> and <code>up -d</code>. A development build refuses to replace itself unless you pass <code>--force</code>; so does an older <code>--version</code>. <code>v0.1.0</code> predates <code>asiri update</code>, so run the install script once to get it.</p>
+<p><code>asiri update</code> downloads the release for your OS and chip, checks it against the release's <code>checksums.txt</code>, checks that <code>checksums.txt</code> is signed with the asiri release key (releases up to v0.2.0 predate signing and are pinned in the binary instead), and swaps it in place of the running binary. On macOS it also installs <code>asiri-touchid</code>, the Touch ID helper, next to it. If the Rex plugin uses this binary, it reinstalls the plugin from the new version. The server is a separate process: update its container as <a href="/docs/self-hosting/#updating">self-hosting</a> describes. A development build refuses to replace itself unless you pass <code>--force</code>; so does an older <code>--version</code>. <code>v0.1.0</code> predates <code>asiri update</code>, so run the install script once to get it.</p>
 <h2 id="exit-codes">exit codes</h2>
 <table>
 <thead>
@@ -266,7 +266,7 @@ asiri update                                   # replace this binary with it
         <a href="/docs/getting-started/#before-you-begin">getting started / before you begin</a>
         
       
-        <a href="/docs/getting-started/#build-the-cli">getting started / build the CLI</a>
+        <a href="/docs/getting-started/#install-the-cli">getting started / install the CLI</a>
         
       
         <a href="/docs/getting-started/#start-the-vault">getting started / start the vault</a>
@@ -280,6 +280,9 @@ asiri update                                   # replace this binary with it
       
         <a href="/docs/getting-started/#approve-your-first-command">getting started / approve your first command</a>
         <a href="/docs/getting-started/#if-the-command-waits">getting started / if the command waits</a><a href="/docs/getting-started/#what-to-do-next">getting started / what to do next</a>
+      
+        <a href="/docs/getting-started/#build-from-source">getting started / build from source</a>
+        
       
     
       <a href="/docs/rex/">rex support</a>

@@ -15,7 +15,7 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/gingered-cat/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/domain"
 )
 
 // Prompt is what the person sees. Title and Detail come from the server.

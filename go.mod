@@ -1,4 +1,4 @@
-module github.com/gingered-cat/asiri
+module github.com/tolaniverse/asiri
 
 go 1.27.0
 

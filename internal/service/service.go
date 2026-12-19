@@ -15,11 +15,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gingered-cat/asiri/internal/api"
-	"github.com/gingered-cat/asiri/internal/audit"
-	"github.com/gingered-cat/asiri/internal/domain"
-	"github.com/gingered-cat/asiri/internal/pki"
-	"github.com/gingered-cat/asiri/internal/vault"
+	"github.com/tolaniverse/asiri/internal/api"
+	"github.com/tolaniverse/asiri/internal/audit"
+	"github.com/tolaniverse/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/pki"
+	"github.com/tolaniverse/asiri/internal/vault"
 )
 
 // PairCodeTTL is how long a pairing code works.

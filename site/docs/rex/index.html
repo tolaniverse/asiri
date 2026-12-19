@@ -85,7 +85,7 @@ asiri rex status
 <pre><code class="language-sh">asiri rex install
 </code></pre>
 <p>The installer adds asiri's marked block to Rex's <code>init.lua</code>. It runs <code>rex config check</code> and restores the previous configuration if validation fails. It reloads Rex when possible. If Rex is not running, start it to load the integration.</p>
-<p>Do not install from <code>go run ./cmd/asiri</code>. That binary lives in a temporary directory. Use the binary built by <code>go run ./dev bin</code>.</p>
+<p>Run it from the installed binary (<code>~/.local/bin/asiri</code> after the install script). Contributors: do not install from <code>go run ./cmd/asiri</code>, whose binary lives in a temporary directory; use the one built by <code>go run ./dev bin</code>.</p>
 <h3 id="choose-an-owner-profile">choose an owner profile</h3>
 <p>The integration approves as <code>owner</code> by default. If your owner profile has another name, pass it explicitly:</p>
 <pre><code class="language-sh">asiri rex install --profile personal
@@ -220,7 +220,7 @@ asiri deny ID
         <a href="/docs/getting-started/#before-you-begin">getting started / before you begin</a>
         
       
-        <a href="/docs/getting-started/#build-the-cli">getting started / build the CLI</a>
+        <a href="/docs/getting-started/#install-the-cli">getting started / install the CLI</a>
         
       
         <a href="/docs/getting-started/#start-the-vault">getting started / start the vault</a>
@@ -234,6 +234,9 @@ asiri deny ID
       
         <a href="/docs/getting-started/#approve-your-first-command">getting started / approve your first command</a>
         <a href="/docs/getting-started/#if-the-command-waits">getting started / if the command waits</a><a href="/docs/getting-started/#what-to-do-next">getting started / what to do next</a>
+      
+        <a href="/docs/getting-started/#build-from-source">getting started / build from source</a>
+        
       
     
       <a href="/docs/rex/">rex support</a>

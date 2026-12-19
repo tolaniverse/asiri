@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gingered-cat/asiri/internal/update"
+	"github.com/tolaniverse/asiri/internal/update"
 )
 
 // pin points the install script, the homepage and the Compose file at one
@@ -23,14 +23,14 @@ import (
 //	go run ./dev pin v0.3.0
 //	go run ./dev pin -image sha256:... v0.2.0   # releases without an image.txt
 
-const releaseDownload = "https://github.com/gingered-cat/asiri/releases/download/"
+const releaseDownload = "https://github.com/tolaniverse/asiri/releases/download/"
 
 var (
 	pinnedVersionRE = regexp.MustCompile(`(?m)^pinned_version="(v[0-9.]+)"$`)
 	knownDefaultRE  = regexp.MustCompile(`(?m)^    \*\) known= ;;$`)
 	composeImageRE  = regexp.MustCompile(`\$\{ASIRI_VERSION:-([^}]*)\}`)
 	homeVersionRE   = regexp.MustCompile(`data-release>v[0-9.]+<`)
-	imageRefRE      = regexp.MustCompile(`^ghcr\.io/gingered-cat/asiri:(v[0-9.]+)@(sha256:[0-9a-f]{64})$`)
+	imageRefRE      = regexp.MustCompile(`^ghcr\.io/tolaniverse/asiri:(v[0-9.]+)@(sha256:[0-9a-f]{64})$`)
 	digestRE        = regexp.MustCompile(`^sha256:[0-9a-f]{64}$`)
 )
 

@@ -86,7 +86,7 @@ The prompt names the program that asks. Confirm only prompts from `asiri-touchid
 If you lose or replace the Mac, reset where the server runs, then enroll again on the new Mac:
 
 ```sh
-docker compose -f deploy/compose.yaml exec asiri asiri server reset-approval-keys
+docker compose exec asiri asiri server reset-approval-keys
 ```
 
 A second key can only be added if an enrolled key signs for it, or after a reset.
@@ -142,7 +142,7 @@ asiri update --check                           # is a newer release out?
 asiri update                                   # replace this binary with it
 ```
 
-`asiri update` downloads the release for your OS and chip, checks it against the release's `checksums.txt`, checks that `checksums.txt` is signed with the asiri release key (releases up to v0.2.0 predate signing and are pinned in the binary instead), and swaps it in place of the running binary. On macOS it also installs `asiri-touchid`, the Touch ID helper, next to it. If the Rex plugin uses this binary, it reinstalls the plugin from the new version. The server is a separate process: update its container with `docker compose -f deploy/compose.yaml pull` and `up -d`. A development build refuses to replace itself unless you pass `--force`; so does an older `--version`. `v0.1.0` predates `asiri update`, so run the install script once to get it.
+`asiri update` downloads the release for your OS and chip, checks it against the release's `checksums.txt`, checks that `checksums.txt` is signed with the asiri release key (releases up to v0.2.0 predate signing and are pinned in the binary instead), and swaps it in place of the running binary. On macOS it also installs `asiri-touchid`, the Touch ID helper, next to it. If the Rex plugin uses this binary, it reinstalls the plugin from the new version. The server is a separate process: update its container as [self-hosting](/docs/self-hosting/#updating) describes. A development build refuses to replace itself unless you pass `--force`; so does an older `--version`. `v0.1.0` predates `asiri update`, so run the install script once to get it.
 
 ## exit codes
 

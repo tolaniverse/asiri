@@ -10,7 +10,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/gingered-cat/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/domain"
 )
 
 // fifoPrefix names asiri's temporary pipe directories, so stale ones can be

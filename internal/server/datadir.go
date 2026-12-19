@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/gingered-cat/asiri/internal/pki"
+	"github.com/tolaniverse/asiri/internal/pki"
 )
 
 // DataDir is the server's data volume:

@@ -7,7 +7,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/gingered-cat/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/domain"
 )
 
 // Vault encrypts and decrypts items. Key hierarchy:

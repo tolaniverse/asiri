@@ -19,7 +19,7 @@ asiri rex install
 
 The installer adds asiri's marked block to Rex's `init.lua`. It runs `rex config check` and restores the previous configuration if validation fails. It reloads Rex when possible. If Rex is not running, start it to load the integration.
 
-Do not install from `go run ./cmd/asiri`. That binary lives in a temporary directory. Use the binary built by `go run ./dev bin`.
+Run it from the installed binary (`~/.local/bin/asiri` after the install script). Contributors: do not install from `go run ./cmd/asiri`, whose binary lives in a temporary directory; use the one built by `go run ./dev bin`.
 
 ### choose an owner profile
 
