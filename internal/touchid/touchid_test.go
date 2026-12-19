@@ -12,7 +12,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/gingered-cat/asiri/internal/approvalkey"
+	"github.com/tolaniverse/asiri/internal/approvalkey"
 )
 
 // fakeHelper is a shell script with asiri-touchid's interface and exit codes.

@@ -10,9 +10,9 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/gingered-cat/asiri/internal/api"
-	"github.com/gingered-cat/asiri/internal/approve"
-	"github.com/gingered-cat/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/api"
+	"github.com/tolaniverse/asiri/internal/approve"
+	"github.com/tolaniverse/asiri/internal/domain"
 )
 
 const secret = "ghp_MCP_TEST_VALUE_0123456789"

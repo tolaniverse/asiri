@@ -19,10 +19,10 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/gingered-cat/asiri/internal/approve"
-	"github.com/gingered-cat/asiri/internal/domain"
-	"github.com/gingered-cat/asiri/internal/run"
-	"github.com/gingered-cat/asiri/internal/sshagent"
+	"github.com/tolaniverse/asiri/internal/approve"
+	"github.com/tolaniverse/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/run"
+	"github.com/tolaniverse/asiri/internal/sshagent"
 )
 
 // API is what the tools need from the asiri server.

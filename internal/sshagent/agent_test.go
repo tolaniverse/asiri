@@ -11,8 +11,8 @@ import (
 	"golang.org/x/crypto/ssh"
 	"golang.org/x/crypto/ssh/agent"
 
-	"github.com/gingered-cat/asiri/internal/api"
-	"github.com/gingered-cat/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/api"
+	"github.com/tolaniverse/asiri/internal/domain"
 )
 
 // fakeServer holds one key and signs with it, as the asiri server would.

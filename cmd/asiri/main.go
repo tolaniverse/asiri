@@ -18,9 +18,9 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/gingered-cat/asiri/internal/domain"
-	"github.com/gingered-cat/asiri/internal/run"
-	"github.com/gingered-cat/asiri/internal/server"
+	"github.com/tolaniverse/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/run"
+	"github.com/tolaniverse/asiri/internal/server"
 )
 
 // Exit codes, as in `docker run`: 125 asiri itself failed. 126 and 127 are

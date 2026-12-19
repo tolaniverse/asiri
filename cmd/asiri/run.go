@@ -12,12 +12,12 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/gingered-cat/asiri/internal/approve"
-	"github.com/gingered-cat/asiri/internal/client"
-	"github.com/gingered-cat/asiri/internal/domain"
-	"github.com/gingered-cat/asiri/internal/rexplug"
-	"github.com/gingered-cat/asiri/internal/run"
-	"github.com/gingered-cat/asiri/internal/touchid"
+	"github.com/tolaniverse/asiri/internal/approve"
+	"github.com/tolaniverse/asiri/internal/client"
+	"github.com/tolaniverse/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/rexplug"
+	"github.com/tolaniverse/asiri/internal/run"
+	"github.com/tolaniverse/asiri/internal/touchid"
 )
 
 // exitStatus ends asiri with a child's exit code, printing nothing.

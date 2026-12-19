@@ -10,11 +10,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/gingered-cat/asiri/internal/api"
-	"github.com/gingered-cat/asiri/internal/approvalkey"
-	"github.com/gingered-cat/asiri/internal/client"
-	"github.com/gingered-cat/asiri/internal/domain"
-	"github.com/gingered-cat/asiri/internal/touchid"
+	"github.com/tolaniverse/asiri/internal/api"
+	"github.com/tolaniverse/asiri/internal/approvalkey"
+	"github.com/tolaniverse/asiri/internal/client"
+	"github.com/tolaniverse/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/touchid"
 )
 
 // asiri touchid: make approvals need Touch ID (or the Mac's password).

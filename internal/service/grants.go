@@ -13,10 +13,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/gingered-cat/asiri/internal/api"
-	"github.com/gingered-cat/asiri/internal/audit"
-	"github.com/gingered-cat/asiri/internal/domain"
-	"github.com/gingered-cat/asiri/internal/vault"
+	"github.com/tolaniverse/asiri/internal/api"
+	"github.com/tolaniverse/asiri/internal/audit"
+	"github.com/tolaniverse/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/vault"
 )
 
 // PendingTTL is how long a request waits for a decision.

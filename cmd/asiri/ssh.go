@@ -19,11 +19,11 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"github.com/gingered-cat/asiri/internal/approve"
-	"github.com/gingered-cat/asiri/internal/client"
-	"github.com/gingered-cat/asiri/internal/domain"
-	"github.com/gingered-cat/asiri/internal/run"
-	"github.com/gingered-cat/asiri/internal/sshagent"
+	"github.com/tolaniverse/asiri/internal/approve"
+	"github.com/tolaniverse/asiri/internal/client"
+	"github.com/tolaniverse/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/run"
+	"github.com/tolaniverse/asiri/internal/sshagent"
 )
 
 // approvers is the chain for this profile: Rex, then the terminal (owners

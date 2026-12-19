@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/gingered-cat/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/domain"
 )
 
 // Delivery is how one secret reaches the child process.

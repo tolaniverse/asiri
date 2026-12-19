@@ -1,18 +1,17 @@
-# asiri:smol. Run from this directory:
+# asiri:smol. Put this file in ~/.config/asiri and run from there:
 #
-#   asiri server keygen -o ~/.config/asiri/master.key   # once (or use a release binary)
+#   asiri server keygen -o master.key                   # once; back this file up
 #   docker compose up -d
 #   docker compose exec asiri asiri server pair-code     # prints the pair command
 #
 # The server is only reachable from this machine (127.0.0.1).
 # Defaults to one exact release, pinned by digest, so a pull always gets the
 # image that was published (`go run ./dev pin` moves it). Set
-# ASIRI_VERSION=vX.Y.Z for another release (a tag, so trust the registry), or
-# use --build to run the local checkout.
+# ASIRI_VERSION=vX.Y.Z for another release (a tag, so trust the registry).
+# Building from a checkout instead: see compose.build.yaml.
 services:
   asiri:
-    image: ghcr.io/gingered-cat/asiri:${ASIRI_VERSION:-v0.2.0@sha256:8e38c3e5c6dcdbbe0fd343ccefc3233aaa67e9885aa6c1c8980cea162734ebd9}
-    build: ..
+    image: ghcr.io/tolaniverse/asiri:${ASIRI_VERSION:-v0.2.0@sha256:8e38c3e5c6dcdbbe0fd343ccefc3233aaa67e9885aa6c1c8980cea162734ebd9}
     restart: unless-stopped
     ports:
       - "127.0.0.1:7420:7420"

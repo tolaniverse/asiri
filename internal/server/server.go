@@ -13,10 +13,10 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/gingered-cat/asiri/internal/api"
-	"github.com/gingered-cat/asiri/internal/domain"
-	"github.com/gingered-cat/asiri/internal/pki"
-	"github.com/gingered-cat/asiri/internal/service"
+	"github.com/tolaniverse/asiri/internal/api"
+	"github.com/tolaniverse/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/pki"
+	"github.com/tolaniverse/asiri/internal/service"
 )
 
 // Version is set at build time.

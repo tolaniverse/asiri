@@ -3,7 +3,7 @@ package vault
 import (
 	"sync"
 
-	"github.com/gingered-cat/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/domain"
 )
 
 // ErrSealed is returned by anything that needs the vault key while it is locked.

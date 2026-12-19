@@ -10,8 +10,8 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"github.com/gingered-cat/asiri/internal/audit"
-	"github.com/gingered-cat/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/audit"
+	"github.com/tolaniverse/asiri/internal/domain"
 )
 
 // Signature flags from the SSH agent protocol.

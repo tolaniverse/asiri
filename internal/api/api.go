@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/gingered-cat/asiri/internal/domain"
-	"github.com/gingered-cat/asiri/internal/importer"
+	"github.com/tolaniverse/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/importer"
 )
 
 // DefaultPort is where the server listens.

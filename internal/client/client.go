@@ -16,9 +16,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gingered-cat/asiri/internal/api"
-	"github.com/gingered-cat/asiri/internal/domain"
-	"github.com/gingered-cat/asiri/internal/pki"
+	"github.com/tolaniverse/asiri/internal/api"
+	"github.com/tolaniverse/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/pki"
 )
 
 // Client calls the server as one profile, over mTLS with the CA pinned.

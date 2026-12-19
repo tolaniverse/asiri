@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/gingered-cat/asiri/internal/api"
-	"github.com/gingered-cat/asiri/internal/domain"
-	"github.com/gingered-cat/asiri/internal/importer"
+	"github.com/tolaniverse/asiri/internal/api"
+	"github.com/tolaniverse/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/importer"
 )
 
 // asiri import FILE: read an Apple Passwords or Google Password Manager

@@ -10,11 +10,11 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/gingered-cat/asiri/internal/approve"
-	"github.com/gingered-cat/asiri/internal/domain"
-	"github.com/gingered-cat/asiri/internal/mcpserver"
-	"github.com/gingered-cat/asiri/internal/server"
-	"github.com/gingered-cat/asiri/internal/skill"
+	"github.com/tolaniverse/asiri/internal/approve"
+	"github.com/tolaniverse/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/mcpserver"
+	"github.com/tolaniverse/asiri/internal/server"
+	"github.com/tolaniverse/asiri/internal/skill"
 )
 
 // asiri mcp: an MCP server on stdio for an agent's profile. stdout carries

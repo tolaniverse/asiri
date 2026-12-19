@@ -6,11 +6,11 @@ import (
 	"database/sql"
 	"strconv"
 
-	"github.com/gingered-cat/asiri/internal/api"
-	"github.com/gingered-cat/asiri/internal/audit"
-	"github.com/gingered-cat/asiri/internal/domain"
-	"github.com/gingered-cat/asiri/internal/importer"
-	"github.com/gingered-cat/asiri/internal/vault"
+	"github.com/tolaniverse/asiri/internal/api"
+	"github.com/tolaniverse/asiri/internal/audit"
+	"github.com/tolaniverse/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/importer"
+	"github.com/tolaniverse/asiri/internal/vault"
 )
 
 // importFields maps each login to items: vault/name/password and friends.

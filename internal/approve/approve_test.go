@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gingered-cat/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/domain"
 )
 
 type fixed struct {

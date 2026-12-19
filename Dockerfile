@@ -6,7 +6,7 @@ RUN go mod download
 COPY . .
 ARG VERSION=dev
 RUN CGO_ENABLED=0 go build -trimpath \
-      -ldflags "-s -w -X github.com/gingered-cat/asiri/internal/server.Version=${VERSION}" \
+      -ldflags "-s -w -X github.com/tolaniverse/asiri/internal/server.Version=${VERSION}" \
       -o /out/asiri ./cmd/asiri \
  && mkdir -m 0700 /out/data
 

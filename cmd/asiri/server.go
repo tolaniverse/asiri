@@ -14,13 +14,13 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/gingered-cat/asiri/internal/api"
-	"github.com/gingered-cat/asiri/internal/client"
-	"github.com/gingered-cat/asiri/internal/domain"
-	"github.com/gingered-cat/asiri/internal/pki"
-	"github.com/gingered-cat/asiri/internal/server"
-	"github.com/gingered-cat/asiri/internal/service"
-	"github.com/gingered-cat/asiri/internal/vault"
+	"github.com/tolaniverse/asiri/internal/api"
+	"github.com/tolaniverse/asiri/internal/client"
+	"github.com/tolaniverse/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/pki"
+	"github.com/tolaniverse/asiri/internal/server"
+	"github.com/tolaniverse/asiri/internal/service"
+	"github.com/tolaniverse/asiri/internal/vault"
 )
 
 const containerKeyFile = "/run/secrets/asiri_master"

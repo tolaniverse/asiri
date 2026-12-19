@@ -4,7 +4,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/gingered-cat/asiri/internal/domain"
+	"github.com/tolaniverse/asiri/internal/domain"
 )
 
 // limiter is a token bucket per client. It exists to catch a looping or

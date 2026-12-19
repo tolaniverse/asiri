@@ -4,7 +4,7 @@ asiri holds secrets, so a security bug in it matters more than most. Thank you f
 
 ## Reporting a vulnerability
 
-Report it privately through GitHub: **[open a private security advisory](https://github.com/gingered-cat/asiri/security/advisories/new)**. Only the maintainers can see it. Please don't open a public issue or pull request for a vulnerability.
+Report it privately through GitHub: **[open a private security advisory](https://github.com/tolaniverse/asiri/security/advisories/new)**. Only the maintainers can see it. Please don't open a public issue or pull request for a vulnerability.
 
 Include what you can: the version (`asiri --version`), your OS, steps to reproduce, and what an attacker gains. A rough report sent early is better than a polished one sent late.
 

@@ -1,0 +1,8 @@
+# For contributors: build the server from this checkout instead of pulling a
+# release. From the repository root:
+#
+#   docker compose -f deploy/compose.yaml -f deploy/compose.build.yaml up -d --build
+services:
+  asiri:
+    image: ghcr.io/tolaniverse/asiri:dev
+    build: ..
